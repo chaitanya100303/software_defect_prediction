@@ -205,47 +205,51 @@ export default function LandingPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-md">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 space-y-5 shadow-md">
               <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <span className="text-xs font-mono font-semibold text-slate-500">SYSTEM SPECIFICATION</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Pre-Testing Inspection Workflow
+                </span>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
-                  Platt Calibrated
+                  Explainable AI
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
-                  <div className="text-xs text-slate-500">NASA Benchmarks</div>
-                  <div className="text-xl font-bold text-slate-900 mt-1 font-mono">4 Datasets</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">CM1 · PC1 · KC1 · KC2</div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
-                  <div className="text-xs text-slate-500">Trained Models</div>
-                  <div className="text-xl font-bold text-slate-900 mt-1 font-mono">36 Configs</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">3 Algorithms × 3 Strategies</div>
-                </div>
+
+              <div className="space-y-3">
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-xs text-slate-500">Static Code Metrics</div>
-                  <div className="text-xl font-bold text-slate-900 mt-1 font-mono">21 Features</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">LOC · McCabe · Halstead</div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-900">1. Multi-Language Code & CSV Input</span>
+                    <span className="text-[11px] font-mono text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
+                      .py · .java · .c · .cpp · .csv
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Automatically extracts static LOC, McCabe complexity, and Halstead metrics from uploaded modules.
+                  </p>
                 </div>
+
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-xs text-slate-500">Evaluation Protocol</div>
-                  <div className="text-xl font-bold text-slate-900 mt-1 font-mono">5×2 CV</div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">Repeated Stratified Folds</div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-900">2. Calibrated Risk & Confidence</span>
+                    <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                      Threshold Tuned
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Distinguishes Platt-calibrated defect probability from classification decision confidence.
+                  </p>
                 </div>
-              </div>
-              <div className="space-y-2 pt-1 text-xs text-slate-600">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>Inner-fold MCC threshold tuning + Platt sigmoid calibration</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>SHAP feature contributions, percentiles, and What-If simulation</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>JWT auth, MongoDB history, and downloadable PDF reports</span>
+
+                <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-900">3. SHAP Insights & Annotated PDF</span>
+                    <span className="text-[11px] font-medium text-blue-700 bg-white border border-blue-200 px-2 py-0.5 rounded">
+                      Line Highlights
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-1">
+                    Shows top metric drivers, What-If simulations, and a downloadable PDF with line-level risk highlights.
+                  </p>
                 </div>
               </div>
             </div>
