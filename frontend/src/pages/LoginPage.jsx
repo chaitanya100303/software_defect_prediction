@@ -23,7 +23,11 @@ export default function LoginPage() {
       await login({ email, password });
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || 'Unable to sign in. Check your credentials.');
+      const serverMsg = err.response?.data?.message;
+      const fallback = err.response
+        ? `Sign in failed (HTTP ${err.response.status}).`
+        : 'Cannot reach backend server. Ensure backend and MongoDB are running.';
+      setError(serverMsg || fallback);
     } finally {
       setSubmitting(false);
     }

@@ -26,7 +26,11 @@ export default function RegisterPage() {
       await register({ name, email, password });
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed.');
+      const serverMsg = err.response?.data?.message;
+      const fallback = err.response
+        ? `Registration failed (HTTP ${err.response.status}).`
+        : 'Cannot reach backend server. Ensure backend and MongoDB are running.';
+      setError(serverMsg || fallback);
     } finally {
       setSubmitting(false);
     }

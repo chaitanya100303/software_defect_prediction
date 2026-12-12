@@ -25,16 +25,22 @@ app.use(
 app.use(express.json({ limit: '1mb' }));
 
 app.use(async (_req, _res, next) => {
-  if (mongoose.connection.readyState !== 1) {
-    if (!dbPromise) {
-      dbPromise = connectDB(process.env.MONGODB_URI).catch((err) => {
-        dbPromise = null;
-        throw err;
-      });
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      if (!dbPromise) {
+        dbPromise = connectDB(process.env.MONGODB_URI).catch((err) => {
+          dbPromise = null;
+          throw err;
+        });
+      }
+      await dbPromise;
     }
-    await dbPromise;
+    next();
+  } catch (err) {
+    err.statusCode = 503;
+    err.message = `Database connection error: ${err.message}`;
+    next(err);
   }
-  next();
 });
 
 const authLimiter = rateLimit({
