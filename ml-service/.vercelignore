@@ -1,0 +1,11 @@
+data/
+examples/
+train_and_export.py
+test_extractor.py
+Dockerfile
+artifacts/results/oof_predictions.csv
+artifacts/results/results_all_folds.csv
+artifacts/results/effort_aware_folds.csv
+__pycache__/
+*.pyc
+.venv/
