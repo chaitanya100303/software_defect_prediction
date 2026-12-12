@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
-  CheckCircle2,
-  Cpu,
   Database,
   FileCode2,
   GitCompare,
@@ -169,10 +167,6 @@ export default function LandingPage() {
       <section className="bg-gradient-to-b from-blue-50/90 via-slate-50/60 to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/80 border border-blue-200 text-blue-700 text-xs font-semibold">
-              <Cpu className="h-3.5 w-3.5" />
-              Final-Year Academic Project · Explainable Software Defect Prediction
-            </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-slate-900">
               Detect Software Defects Before They Reach Testing.
             </h1>
