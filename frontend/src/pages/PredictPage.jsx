@@ -266,7 +266,7 @@ export default function PredictPage({ defaultTab = 'code' }) {
       )}
 
       {/* Input Mode Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 border-b border-slate-200 pb-3">
         {[
           { id: 'code', label: 'Source Code Upload (.py, .c, .cpp, .java, .js)', icon: FileCode2 },
           { id: 'csv', label: 'Metrics CSV Upload', icon: FileSpreadsheet },
@@ -281,14 +281,14 @@ export default function PredictPage({ defaultTab = 'code' }) {
               setError('');
               setBatchResult(null);
             }}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+            className={`inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
               activeTab === id
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
             }`}
           >
-            <Icon className="h-4 w-4" />
-            {label}
+            <Icon className="h-4 w-4 shrink-0" />
+            <span>{label}</span>
           </button>
         ))}
       </div>
@@ -356,7 +356,7 @@ export default function PredictPage({ defaultTab = 'code' }) {
                     />
                   </label>
                 ) : (
-                  <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50">
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="h-10 w-10 rounded-lg bg-blue-600/10 text-blue-700 flex items-center justify-center shrink-0">
                         {activeTab === 'code' ? <FileCode2 className="h-5 w-5" /> : <FileSpreadsheet className="h-5 w-5" />}
@@ -366,7 +366,7 @@ export default function PredictPage({ defaultTab = 'code' }) {
                         <p className="text-xs text-slate-500">{formatBytes(selectedFile.size)}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 self-end sm:self-auto">
                       <label className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">
                         Replace
                         <input
@@ -454,7 +454,7 @@ export default function PredictPage({ defaultTab = 'code' }) {
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {expectedFeatures.map((feat) => {
                   const meta = registry?.metricMetadata?.[feat];
                   const val = metrics[feat] ?? '';

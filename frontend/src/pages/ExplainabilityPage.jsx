@@ -110,7 +110,7 @@ export default function ExplainabilityPage() {
             setSimResult(null);
             navigate(`/explain/${e.target.value}`);
           }}
-          className="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-navy-900 max-w-xs"
+          className="w-full sm:max-w-xs px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-navy-900"
         >
           {history.map((h) => (
             <option key={h._id} value={h._id}>

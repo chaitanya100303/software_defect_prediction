@@ -1,9 +1,13 @@
 const crypto = require('crypto');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const multer = require('multer');
 
-const tmpDir = path.resolve(process.env.TMP_UPLOAD_DIR || path.join(__dirname, '..', 'storage', 'tmp'));
+const defaultTmpDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'defectlens', 'tmp')
+  : path.join(__dirname, '..', 'storage', 'tmp');
+const tmpDir = path.resolve(process.env.TMP_UPLOAD_DIR || defaultTmpDir);
 fs.mkdirSync(tmpDir, { recursive: true });
 
 const ALLOWED_EXTENSIONS = new Set([

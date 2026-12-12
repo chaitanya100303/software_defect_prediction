@@ -127,7 +127,7 @@ export default function PredictionResultPage() {
             </p>
           </div>
         </div>
-        <div className="text-right shrink-0">
+        <div className="text-left sm:text-right shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-current/10">
           <div className="text-xs opacity-75">Decision Threshold ({prediction.thresholdRule})</div>
           <div className="text-lg font-mono font-bold">{prediction.decisionThreshold}</div>
           <div className="text-xs opacity-75">Raw score: {(prediction.rawProbability * 100).toFixed(1)}%</div>

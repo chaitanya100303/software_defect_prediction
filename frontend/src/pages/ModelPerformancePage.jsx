@@ -134,7 +134,7 @@ export default function ModelPerformancePage() {
               </div>
             </div>
           </div>
-          <div className="flex gap-6 text-right font-mono">
+          <div className="flex flex-wrap gap-4 sm:gap-6 text-left sm:text-right font-mono">
             <div>
               <div className="text-[11px] text-slate-500">Mean MCC</div>
               <div className="text-lg font-bold text-emerald-700">{Number(bestForDataset.MCC).toFixed(3)}</div>

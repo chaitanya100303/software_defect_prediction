@@ -1,8 +1,12 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const PDFDocument = require('pdfkit');
 
-const reportsDir = path.resolve(process.env.REPORTS_DIR || path.join(__dirname, '..', 'storage', 'reports'));
+const defaultReportsDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'defectlens', 'reports')
+  : path.join(__dirname, '..', 'storage', 'reports');
+const reportsDir = path.resolve(process.env.REPORTS_DIR || defaultReportsDir);
 fs.mkdirSync(reportsDir, { recursive: true });
 
 const SYNTAX_KEYWORDS = new Set([

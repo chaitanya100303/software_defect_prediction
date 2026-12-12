@@ -72,7 +72,7 @@ export default function HistoryPage() {
           </button>
         </form>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2">
           <select
             value={params.predictedClass || ''}
             onChange={(e) => setParams((p) => ({ ...p, page: 1, predictedClass: e.target.value }))}

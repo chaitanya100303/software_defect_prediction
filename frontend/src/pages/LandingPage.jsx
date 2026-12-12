@@ -166,8 +166,8 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-blue-50/90 via-slate-50/60 to-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-slate-900">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight text-slate-900">
               Detect Software Defects Before They Reach Testing.
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
@@ -175,23 +175,23 @@ export default function LandingPage() {
               potentially defective software modules prior to QA testing using static code metrics, class imbalance
               handling, calibrated probabilities, and SHAP explanations.
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <Link
                 to={isAuthenticated ? '/predict' : '/register'}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm shadow-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm shadow-sm transition-colors"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-medium text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-medium text-sm transition-colors"
               >
                 Sign In to Workspace
               </Link>
               <a
                 href="#overview"
-                className="px-4 py-3 text-sm font-medium text-blue-700 hover:text-blue-800"
+                className="px-4 py-2.5 text-center text-sm font-medium text-blue-700 hover:text-blue-800"
               >
                 About the Project ↓
               </a>

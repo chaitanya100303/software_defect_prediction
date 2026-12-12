@@ -170,3 +170,29 @@ Python FastAPI + Scikit-learn/XGB/SHAP  ──►  /ml-service (http://localhost
 - `GET /api/reports` — List generated PDF reports
 - `POST /api/reports/:predictionId` — Generate PDF report for a prediction
 - `GET /api/reports/:id/download` — Download PDF report
+
+---
+
+## 6. Cloud & Vercel Deployment Guide
+
+Because DefectLens consists of three tiers (React UI, Express API + MongoDB Atlas, and Python ML Service with 36 Scikit-learn/XGBoost/SHAP models):
+
+1. **Deploy ML Service (`/ml-service`) on Render / Railway (Docker):**
+   - Connect `https://github.com/chaitanya100303/software_defect_prediction` with Root Directory `ml-service` using [ml-service/Dockerfile](ml-service/Dockerfile).
+   - Set `ALLOWED_ORIGINS=*` (or your Vercel backend/frontend URLs).
+   - Copy the deployed ML service URL (e.g., `https://defectlens-ml.onrender.com`).
+
+2. **Deploy Backend (`/backend`) on Vercel (or Render):**
+   - Quick Import: https://vercel.com/new/clone?repository-url=https://github.com/chaitanya100303/software_defect_prediction&root-directory=backend
+   - Set Root Directory to `backend` (uses [backend/vercel.json](backend/vercel.json) & [backend/api/index.js](backend/api/index.js)).
+   - Add Environment Variables:
+     - `MONGODB_URI`: your MongoDB Atlas connection string
+     - `JWT_SECRET`: strong random secret
+     - `ML_SERVICE_URL`: your deployed ML service URL from Step 1
+     - `CORS_ORIGIN`: your Vercel frontend URL (e.g., `https://defectlens.vercel.app`)
+
+3. **Deploy Frontend (`/frontend`) on Vercel:**
+   - Quick Import: https://vercel.com/new/clone?repository-url=https://github.com/chaitanya100303/software_defect_prediction&root-directory=frontend
+   - Set Root Directory to `frontend` (uses [frontend/vercel.json](frontend/vercel.json) for SPA React Router support).
+   - Add Environment Variable:
+     - `VITE_API_URL`: `https://<your-backend-vercel-url>/api`

@@ -22,14 +22,14 @@ export function ShapContributionChart({ features = [], limit = 12 }) {
   return (
     <div className="h-80 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} layout="vertical" margin={{ top: 8, right: 24, left: 24, bottom: 8 }}>
+        <BarChart data={data} layout="vertical" margin={{ top: 8, right: 12, left: 4, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
           <XAxis type="number" tick={{ fontSize: 11, fill: '#475569' }} />
           <YAxis
             type="category"
             dataKey="name"
-            width={110}
-            tick={{ fontSize: 11, fill: '#0F172A', fontFamily: 'JetBrains Mono' }}
+            width={92}
+            tick={{ fontSize: 10.5, fill: '#0F172A', fontFamily: 'JetBrains Mono' }}
           />
           <Tooltip
             contentStyle={{
@@ -68,14 +68,14 @@ export function ShapImportanceChart({ features = [], limit = 10 }) {
   return (
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} layout="vertical" margin={{ top: 8, right: 20, left: 24, bottom: 8 }}>
+        <BarChart data={data} layout="vertical" margin={{ top: 8, right: 12, left: 4, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
           <XAxis type="number" tick={{ fontSize: 11, fill: '#475569' }} />
           <YAxis
             type="category"
             dataKey="name"
-            width={110}
-            tick={{ fontSize: 11, fill: '#0F172A', fontFamily: 'JetBrains Mono' }}
+            width={92}
+            tick={{ fontSize: 10.5, fill: '#0F172A', fontFamily: 'JetBrains Mono' }}
           />
           <Tooltip
             contentStyle={{
