@@ -1,0 +1,5 @@
+dataset,strategy,model,accuracy,precision,recall,f1,mcc,roc_auc,threshold,accuracy_tuned,precision_tuned,recall_tuned,f1_tuned,mcc_tuned,brier_raw,brier_cal,recall_20loc
+cm1,smote,LogisticRegression,0.7816,0.3002,0.7156,0.421,0.3608,0.7745,0.578,0.8076,0.3068,0.5856,0.3967,0.323,0.1729,0.0935,0.21
+kc1,original,RandomForest,0.7665,0.6382,0.254,0.3607,0.2897,0.6782,0.419,0.7331,0.5274,0.3667,0.4079,0.2684,0.1744,0.1747,0.1905
+kc2,smote,LogisticRegression,0.7627,0.5621,0.681,0.6111,0.4521,0.7914,0.541,0.7653,0.5915,0.5762,0.5767,0.4207,0.1833,0.1518,0.081
+pc1,smote,RandomForest,0.8915,0.3345,0.4643,0.3819,0.3342,0.8461,0.324,0.815,0.2349,0.6429,0.3326,0.3055,0.0816,0.0592,0.3286

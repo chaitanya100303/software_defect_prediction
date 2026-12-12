@@ -1,0 +1,13 @@
+dataset,model,pair,spearman
+cm1,LogisticRegression,original vs smote,0.8013
+cm1,LogisticRegression,original vs class_weighted,0.8481
+cm1,LogisticRegression,smote vs class_weighted,0.6935
+kc1,XGBoost,original vs smote,0.4948
+kc1,XGBoost,original vs class_weighted,0.9779
+kc1,XGBoost,smote vs class_weighted,0.5143
+kc2,LogisticRegression,original vs smote,0.8636
+kc2,LogisticRegression,original vs class_weighted,0.8844
+kc2,LogisticRegression,smote vs class_weighted,0.9416
+pc1,RandomForest,original vs smote,0.6156
+pc1,RandomForest,original vs class_weighted,0.9286
+pc1,RandomForest,smote vs class_weighted,0.639
