@@ -76,7 +76,7 @@ export default function DashboardPage() {
         </div>
         <div className="flex items-center gap-2.5">
           <Link
-            to="/upload"
+            to="/predict"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors"
           >
             <PlusCircle className="h-4 w-4" />
@@ -219,8 +219,8 @@ export default function DashboardPage() {
         {items.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-500">
             No prediction records found.{' '}
-            <Link to="/upload" className="text-blue-600 font-medium hover:underline">
-              Upload a module or CSV
+            <Link to="/predict" className="text-blue-600 font-medium hover:underline">
+              Analyze a module or CSV
             </Link>{' '}
             to get started.
           </div>

@@ -31,8 +31,8 @@ export default function App() {
             }
           >
             <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/predict" element={<PredictPage defaultTab="manual" />} />
-            <Route path="/upload" element={<PredictPage defaultTab="code" />} />
+            <Route path="/predict" element={<PredictPage defaultTab="code" />} />
+            <Route path="/upload" element={<Navigate to="/predict" replace />} />
             <Route path="/predictions/:id" element={<PredictionResultPage />} />
             <Route path="/explain" element={<ExplainabilityPage />} />
             <Route path="/explain/:id" element={<ExplainabilityPage />} />

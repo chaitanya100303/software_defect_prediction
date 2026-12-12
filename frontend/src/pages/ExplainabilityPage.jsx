@@ -81,7 +81,7 @@ export default function ExplainabilityPage() {
         <h2 className="text-lg font-semibold text-navy-900">No Analyzed Modules Yet</h2>
         <p className="text-sm text-slate-600">Run a defect prediction first to explore SHAP attributions and what-if simulations.</p>
         <Link
-          to="/upload"
+          to="/predict"
           className="inline-flex px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium"
         >
           Analyze a Module

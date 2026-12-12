@@ -3,7 +3,6 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   PlusCircle,
-  Upload,
   History,
   BarChart3,
   FileText,
@@ -19,7 +18,6 @@ import BrandMark from '../components/BrandMark';
 const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
   { label: 'New Prediction', to: '/predict', icon: PlusCircle },
-  { label: 'Upload Code', to: '/upload', icon: Upload },
   { label: 'Prediction History', to: '/history', icon: History },
   { label: 'Model Performance', to: '/models', icon: BarChart3 },
   { label: 'Reports', to: '/reports', icon: FileText },
