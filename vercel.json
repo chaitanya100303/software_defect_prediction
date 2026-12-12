@@ -2,26 +2,35 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "frontend",
+      "root": "frontend/",
       "framework": "vite"
     },
     "backend": {
-      "root": "backend",
+      "root": "backend/",
       "framework": "express"
     },
-    "ml-service": {
-      "root": "ml-service",
+    "ml_service": {
+      "root": "ml-service/",
+      "framework": "fastapi",
       "entrypoint": "main:app"
     }
   },
   "rewrites": [
     {
+      "source": "/api",
+      "destination": { "service": "backend" }
+    },
+    {
       "source": "/api/(.*)",
       "destination": { "service": "backend" }
     },
     {
+      "source": "/ml",
+      "destination": { "service": "ml_service" }
+    },
+    {
       "source": "/ml/(.*)",
-      "destination": { "service": "ml-service" }
+      "destination": { "service": "ml_service" }
     },
     {
       "source": "/(.*)",
