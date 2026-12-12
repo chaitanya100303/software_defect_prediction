@@ -20,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(router, prefix="/ml")
 
 if __name__ == "__main__":
     import uvicorn

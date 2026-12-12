@@ -1,7 +1,11 @@
 const axios = require('axios');
 
+const defaultMlUrl = process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}/ml`
+  : 'http://127.0.0.1:8000';
+
 const mlClient = axios.create({
-  baseURL: process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000',
+  baseURL: process.env.ML_SERVICE_URL || defaultMlUrl,
   timeout: 30000,
 });
 

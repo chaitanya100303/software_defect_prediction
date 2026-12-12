@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
+const mongoose = require('mongoose');
 
 const { connectDB } = require('./config/db');
 const { errorHandler } = require('./middleware/errorHandler');
@@ -12,6 +13,7 @@ const modelRoutes = require('./routes/modelRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 
 const app = express();
+let dbPromise = null;
 
 app.use(helmet());
 app.use(
@@ -21,6 +23,19 @@ app.use(
   })
 );
 app.use(express.json({ limit: '1mb' }));
+
+app.use(async (_req, _res, next) => {
+  if (mongoose.connection.readyState !== 1) {
+    if (!dbPromise) {
+      dbPromise = connectDB(process.env.MONGODB_URI).catch((err) => {
+        dbPromise = null;
+        throw err;
+      });
+    }
+    await dbPromise;
+  }
+  next();
+});
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -62,4 +77,5 @@ if (require.main === module) {
   start();
 }
 
-module.exports = { app };
+app.app = app;
+module.exports = app;
